@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-body bg-black text-white;
+  }
+}
+
+/* Custom CSS for transitions and gradients */
+.gradient-bg {
+  background: linear-gradient(135deg, #000000 0%, #300c1e 50%, #db2777 100%);
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+}
+
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* For typewriter effect */
+.typewriter {
+  overflow: hidden;
+  border-right: .15em solid #db2777;
+  white-space: nowrap;
+  letter-spacing: .05em;
+  animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: #db2777; }
+}
+
+/* Floating heart animation */
+.float {
+  animation: float-around 5s ease-in-out infinite;
+}
+
+@keyframes float-around {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+/* Hide scrollbar for the proposal scroll but let it scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
